@@ -1,5 +1,9 @@
 # cv-building
 
+[![skills.sh](https://img.shields.io/badge/skills.sh-fakhriaunur%2Fcv--building-000?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48dGV4dCB4PSIwIiB5PSIxMiIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZmlsbD0id2hpdGUiPiQ8L3RleHQ+PC9zdmc+&link=https://skills.sh/fakhriaunur/cv-building)](https://skills.sh/fakhriaunur/cv-building)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![RenderCV](https://img.shields.io/badge/RenderCV-v2.8-2b5797)](https://github.com/rendercv/rendercv)
+
 End-to-end CV building pipeline as an AI agent skill. Works with Claude Code, Cursor, Windsurf, Codex, or any agent that supports skills. Semantically accumulate career data into a master doc (premix storage), pour targeted molds (cv.yaml), render professional PDFs via RenderCV, and produce strategic interview materials.
 
 ## Philosophy: Premix Storage & Molds
