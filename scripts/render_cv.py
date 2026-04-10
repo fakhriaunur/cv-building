@@ -16,6 +16,7 @@ Output naming:
 """
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -121,6 +122,11 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if not shutil.which("rendercv"):
+        print("Error: 'rendercv' not found in PATH.")
+        print("Install it with: uv tool install \"rendercv[full]\"")
+        sys.exit(1)
 
     cv_yaml = Path(args.cv_yaml).resolve()
     output_dir = Path(args.output_dir).resolve()

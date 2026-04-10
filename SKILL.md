@@ -54,6 +54,14 @@ conversation
 
 Accept any input and merge it into the growing knowledge base.
 
+### First-Time Setup
+
+If `cv_files/master.md` doesn't exist:
+1. Create the `cv_files/` directory: `mkdir -p cv_files`
+2. Initialize `cv_files/master.md` from the template: [references/master/master.template.md](references/master/master.template.md)
+3. Create `cv_files/CHANGELOG.md` with a header and first entry
+4. Proceed with accumulation as normal
+
 ### Input Types (No Assumptions)
 
 | Input | Example | How to Handle |
@@ -321,8 +329,6 @@ All materials are tailored to the same target role and draw from the master doc.
 **Package naming:** Same suffix convention as the mold.
 - `cv_files/strategic-package_stripe_senior-backend/`
 - `cv_files/strategic-package_plaid_staff-engineer/`
-
-All materials are tailored to the same target role and draw from the master doc.
 
 **Application Stage:**
 
