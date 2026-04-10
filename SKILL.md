@@ -15,15 +15,20 @@ description: >
 End-to-end CV creation: from any input format → semantic accumulation → normalized master doc
 → quality-gated CV YAML → professional PDFs → strategic interview materials.
 
-**Core Philosophy:**
+**Core Philosophy: Premix Storage & Molds**
+
+Think of the master doc as **premix storage** — a neutral, ever-growing repository of your entire career.
+Think of each CV as a **mold** — a specific shape poured from the premix for a particular target.
+
+- **Premix (master.md)** — infinite potential, neutral, always accumulating. No tailoring lives here.
+- **Molds (cv.yaml)** — specific tailoring pulled from premix. Quality-gated, industry-appropriate, role-targeted.
 - **Zero-assumption input** — accepts anything: full biography, draft CV, fragments, LinkedIn paste, conversation. No format required.
-- **Semantic accumulation** — the CV is an infinite puzzle. Each interaction adds pieces. Master grows over time.
 - **Sidecar changelog** — all additions/changes/removals tracked in `cv_files/CHANGELOG.md`. No VCS assumed.
-- **Tailoring at render time** — master stays neutral. Quality gating only applies when generating cv.yaml.
 
 **Entry Points:**
 - `/cv-building` or "build my CV" → Full pipeline (accumulate → normalize → quality gate → render → package)
-- "add this to my CV" or "update my master" → Accumulation only (add to master, update changelog)
+- "just want to add to my master" or "just want to fill/populate the master" → Accumulation only (add to master, update changelog)
+- "remove X from my master" or "take out this role" → Content removal (delete from master, update changelog)
 - "just render my CV" → Quality gate + render only (requires existing master)
 - "prepare interview materials" → Strategic package generation only
 
@@ -67,6 +72,7 @@ Accept any input and merge it into the growing knowledge base.
 2. **Always merge** — new input supplements existing master, doesn't replace it
 3. **Track everything** — every addition/change/removal logged in changelog
 4. **No completeness assumption** — master can be partial, sparse, or empty. Always ready for more.
+5. **Explicit removal only** — if user says "remove X" or "take out this role", delete from master and log in changelog. Never remove anything without explicit instruction.
 
 ### Detect Target Context (When Building CV)
 
