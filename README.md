@@ -31,7 +31,14 @@ conversation
 
 ## Usage
 
-Copy this directory into your agent's skills folder. Trigger with:
+**Recommended install:**
+```bash
+npx skills add fakhriaunur/cv-building
+```
+
+Works with any AI agent that supports the [skills standard](https://skills.sh), including Claude Code, Claude Desktop, Cursor, Codex, Copilot, Windsurf, Gemini CLI, and more.
+
+**Manual install:** Copy this directory into your agent's skills folder. Trigger with:
 - "build my CV"
 - "create resume"
 - "prepare interview materials"
