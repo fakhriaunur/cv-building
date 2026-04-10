@@ -287,6 +287,7 @@ cv:
 - **Publication authors:** Use `*Name*` (single asterisks) to highlight the CV owner in author lists.
 - **Nested highlights:** Sub-bullets are supported via indentation under `highlights:`.
 - **No design in cv.yaml:** Colors, fonts, margins, and layout are set during rendering via `--design.theme` or a separate `design.yaml`.
+- **No footer:** Default to `show_footer: false` in any design override. Rationale: footers waste precious space on 1-page CVs, repeat info already in the header, and make documents look like generated reports instead of polished artifacts.
 
 Write `cv_files/cv_<company>_<position>.yaml`.
 

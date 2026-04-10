@@ -84,6 +84,10 @@ uv tool install "rendercv[full]"
 # Quick PDF page counting: qpdf --show-npages <file.pdf>
 ```
 
+## Design Philosophy
+
+**No footer.** Generated CVs default to `show_footer: false`. Footers waste space on 1-page CVs, repeat info from the header, and make documents look like generated reports. Clean edges = professional polish.
+
 ## Output
 
 | File | Location |
