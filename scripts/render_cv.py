@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """
-Helper script to render CVs using RenderCV built-in themes.
+Helper script to render CVs using RenderCV built-in themes with suffixed output naming.
 
 Usage:
-    python render_cv.py --cv-yaml path/to/cv.yaml --themes all --output-dir ./
-    python render_cv.py --cv-yaml cv_files/cv.yaml --themes classic,moderncv
-    python render_cv.py --cv-yaml cv_files/cv.yaml --all
+    python render_cv.py --cv-yaml cv_files/cv_stripe_senior-backend.yaml --all --output-dir .
+    python render_cv.py --cv-yaml cv_files/cv_plaid_staff-engineer.yaml --themes classic,moderncv
 
 Available themes (RenderCV v2.8+):
     classic, ember, engineeringclassic, engineeringresumes, harvard,
     ink, moderncv, opal, sb2nov
+
+Output naming:
+    cv_<company>_<position>_<theme>.pdf
+    (derived from input YAML filename prefix)
 """
 
 import argparse
@@ -31,9 +34,22 @@ AVAILABLE_THEMES = [
 ]
 
 
+def get_output_prefix(cv_yaml_path: Path) -> str:
+    """Extract naming prefix from YAML filename.
+
+    cv_files/cv_stripe_senior-backend.yaml -> cv_stripe_senior-backend
+    cv_files/cv.yaml -> cv
+    """
+    stem = cv_yaml_path.stem
+    # If stem starts with 'cv_' and has more than just 'cv', use full stem
+    # If just 'cv', return 'cv'
+    return stem
+
+
 def render_theme(cv_yaml_path: Path, theme: str, output_dir: Path) -> bool:
     """Render a single theme using RenderCV's --design.theme flag."""
-    output_pdf = output_dir / f"cv_{theme}.pdf"
+    prefix = get_output_prefix(cv_yaml_path)
+    output_pdf = output_dir / f"{prefix}_{theme}.pdf"
 
     try:
         cmd = [
@@ -54,19 +70,22 @@ def render_theme(cv_yaml_path: Path, theme: str, output_dir: Path) -> bool:
             print(f"Error rendering {theme}: {result.stderr}")
             return False
 
-        # RenderCV outputs to the same directory as the YAML file
-        # Find the generated PDF (pattern: *_CV.pdf)
-        for pdf_file in output_dir.glob("*_CV.pdf"):
+        # RenderCV may output to the YAML's directory or a subdirectory
+        # Find the generated PDF and rename to our suffixed output
+        # Check YAML's directory first
+        yaml_parent = cv_yaml_path.parent
+        for pdf_file in list(yaml_parent.glob("*_CV.pdf")) + list(output_dir.glob("*_CV.pdf")):
             pdf_file.rename(output_pdf)
             print(f"✓ Rendered: {output_pdf}")
             return True
 
-        # Fallback: check if PDF was created with a different name pattern
-        for pdf_file in output_dir.glob("*.pdf"):
-            if pdf_file.name != output_pdf.name:
-                pdf_file.rename(output_pdf)
-                print(f"✓ Rendered: {output_pdf}")
-                return True
+        # Fallback: check for any PDF with different naming
+        for search_dir in [yaml_parent, output_dir]:
+            for pdf_file in search_dir.glob("*.pdf"):
+                if pdf_file.name != output_pdf.name:
+                    pdf_file.rename(output_pdf)
+                    print(f"✓ Rendered: {output_pdf}")
+                    return True
 
         print(f"Warning: No PDF found after rendering {theme}")
         return False
@@ -78,12 +97,12 @@ def render_theme(cv_yaml_path: Path, theme: str, output_dir: Path) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Render CV using RenderCV built-in themes"
+        description="Render CV using RenderCV built-in themes with suffixed output naming"
     )
     parser.add_argument(
         "--cv-yaml",
         required=True,
-        help="Path to the CV YAML file"
+        help="Path to the CV YAML file (e.g., cv_files/cv_stripe_senior-backend.yaml)"
     )
     parser.add_argument(
         "--themes",
@@ -117,7 +136,6 @@ def main():
         themes_to_render = AVAILABLE_THEMES
     elif args.themes:
         themes_to_render = [t.strip() for t in args.themes.split(",")]
-        # Validate themes
         for theme in themes_to_render:
             if theme not in AVAILABLE_THEMES:
                 print(f"Error: Unknown theme '{theme}'. Available: {', '.join(AVAILABLE_THEMES)}")
@@ -125,8 +143,10 @@ def main():
     else:
         themes_to_render = ["classic"]
 
+    prefix = get_output_prefix(cv_yaml)
     print(f"Rendering {len(themes_to_render)} theme(s)...")
     print(f"CV: {cv_yaml}")
+    print(f"Prefix: {prefix}")
     print(f"Output: {output_dir}")
     print()
 

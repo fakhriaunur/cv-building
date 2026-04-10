@@ -1,21 +1,28 @@
 # cv-building
 
-End-to-end CV building pipeline as a Claude Code skill. Normalize career biographies, apply industry-specific quality gating, generate RenderCV-compliant YAML, render professional PDFs, and produce strategic interview materials.
+End-to-end CV building pipeline as a Claude Code skill. Semantically accumulate career data into a master doc (premix storage), pour targeted molds (cv.yaml), render professional PDFs, and produce strategic interview materials.
+
+## Philosophy: Premix Storage & Molds
+
+- **Master doc** (`master.md`) = premix storage — neutral, ever-growing, infinite potential
+- **CV molds** (`cv_<company>_<position>.yaml`) = specific shapes poured from the premix
+- **Same master, many molds** — one biography, many tailored CVs for different targets
 
 ## Pipeline
 
 ```
-Input → Master Normalization → Quality Gate (cv.yaml) → Package Output
-  ↓            ↓                      ↓                      ↓
-Free-form   Organized, neutral     Tailored, criteria-    PDFs + strategic
-CV/biography master doc            matched YAML           materials
+Any Input → Semantic Accumulation → Master (premix) → Mold (cv.yaml) → Package
+     ↓              ↓                    ↓                  ↓              ↓
+Free-form     Merge into          Neutral, growing    Tailored for    PDFs + strategic
+CV/fragments/ storage              career storage       target role    materials
+conversation
 ```
 
 ## 4-Step Process
 
-1. **Input Understanding** — Detect what the user brings (CV, master doc, free-form, blank)
-2. **Master Doc Normalizing** — Organize to `cv_files/master.md` (neutral, no tailoring)
-3. **Quality Gate Processing** — Transform to `cv_files/cv.yaml` with industry-appropriate tone:
+1. **Semantic Accumulation** — Accept any input format, merge into `cv_files/master.md`, track in `cv_files/CHANGELOG.md`
+2. **Master Normalizing** — Organize raw data into neutral template (no tailoring at this layer)
+3. **Quality Gate Processing** — Pour a mold (`cv_<company>_<position>.yaml`) with industry-appropriate tone:
    - **STEM** (engineering, research): Strict anti-cringe, metrics-heavy, technical precision
    - **Business** (product, consulting): Business impact focus, professional warmth
    - **Arts/Creative** (design, media): Flexible, personality allowed, mission-driven
@@ -40,10 +47,13 @@ uv tool install "rendercv[full]"
 
 | File | Location |
 |------|----------|
-| `master.md` | `cv_files/master.md` |
-| `cv.yaml` | `cv_files/cv.yaml` |
-| PDFs | CWD (`./cv_classic.pdf`, etc.) |
-| Strategic materials | `cv_files/strategic-package/` |
+| `master.md` | `cv_files/master.md` (shared across all targets) |
+| `CHANGELOG.md` | `cv_files/CHANGELOG.md` (tracks all changes) |
+| CV mold (YAML) | `cv_files/cv_<company>_<position>.yaml` |
+| PDFs | CWD: `cv_<company>_<position>_classic.pdf`, etc. |
+| Strategic materials | `cv_files/strategic-package_<company>_<position>/` |
+
+**Example:** `cv_files/cv_stripe_senior-backend.yaml` → `./cv_stripe_senior-backend_classic.pdf`
 
 ## License
 

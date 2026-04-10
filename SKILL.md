@@ -187,7 +187,20 @@ Every highlight must contain:
 
 For Level 2-3: Adapt density — numbers still matter but narrative structure is equally valued.
 
-### 3d: Write cv.yaml
+### 3d: Write cv.yaml (The Mold)
+
+Each mold (cv.yaml) is suffixed by target to allow multiple simultaneous versions from the same master.
+
+**Naming convention:** `cv_files/cv_<company>_<position>.yaml`
+
+- `<company>` — lowercase, hyphenated company name (e.g., `stripe`, `plaid`)
+- `<position>` — lowercase, hyphenated role (e.g., `senior-backend`, `staff-engineer`)
+- Optional variant suffix: `_v2`, `_faang`, etc. if multiple versions for same target
+
+**Examples:**
+- `cv_files/cv_stripe_senior-backend.yaml`
+- `cv_files/cv_plaid_staff-engineer.yaml`
+- `cv_files/cv_stripe_senior-backend_v2.yaml` (alternate version)
 
 Write the file following the exact RenderCV schema.
 
@@ -233,7 +246,7 @@ cv:
 - No design in cv.yaml: Colors, fonts, layout are set during rendering.
 - Phone numbers with `+` must be quoted.
 
-Write `cv_files/cv.yaml`.
+Write `cv_files/cv_<company>_<position>.yaml`.
 
 ---
 
@@ -258,22 +271,24 @@ Generate all output artifacts.
 
 **To render a single theme:**
 ```bash
-rendercv render cv_files/cv.yaml --design.theme classic
-# Output: cv_classic.pdf in CWD
+rendercv render cv_files/cv_<company>_<position>.yaml --design.theme classic
+# Output: cv_<company>_<position>_classic.pdf in CWD
 ```
 
 **To render multiple themes:**
 ```bash
-python references/scripts/render_cv.py --cv-yaml cv_files/cv.yaml --themes classic,moderncv --output-dir .
+python references/scripts/render_cv.py --cv-yaml cv_files/cv_<company>_<position>.yaml --themes classic,moderncv --output-dir .
 ```
 
 **To render all themes:**
 ```bash
-python references/scripts/render_cv.py --cv-yaml cv_files/cv.yaml --all --output-dir .
+python references/scripts/render_cv.py --cv-yaml cv_files/cv_<company>_<position>.yaml --all --output-dir .
 ```
 
 Output PDFs go to **CWD** (current working directory):
-- `cv_classic.pdf`, `cv_moderncv.pdf`, `cv_engineeringclassic.pdf`, etc.
+- `cv_<company>_<position>_classic.pdf`
+- `cv_<company>_<position>_moderncv.pdf`
+- etc.
 
 ### 4b: Validate Page Count
 
@@ -285,7 +300,13 @@ Read each generated PDF to check page count.
 
 ### 4c: Generate Strategic Package
 
-Create supporting materials in `cv_files/strategic-package/`.
+Create supporting materials in `cv_files/strategic-package_<company>_<position>/`.
+
+All materials are tailored to the same target role and draw from the master doc.
+
+**Package naming:** Same suffix convention as the mold.
+- `cv_files/strategic-package_stripe_senior-backend/`
+- `cv_files/strategic-package_plaid_staff-engineer/`
 
 All materials are tailored to the same target role and draw from the master doc.
 
@@ -325,11 +346,20 @@ If any new information was discovered during CV crafting, add it to master.md an
 
 | File | Location |
 |------|----------|
-| `master.md` | `cv_files/master.md` |
-| `CHANGELOG.md` | `cv_files/CHANGELOG.md` |
-| `cv.yaml` | `cv_files/cv.yaml` |
-| PDFs (all themes) | CWD (e.g., `./cv_classic.pdf`) |
-| `strategic-package/` | `cv_files/strategic-package/` |
+| `master.md` | `cv_files/master.md` (shared across all targets) |
+| `CHANGELOG.md` | `cv_files/CHANGELOG.md` (shared across all targets) |
+| CV mold (YAML) | `cv_files/cv_<company>_<position>.yaml` |
+| PDFs (all themes) | CWD: `cv_<company>_<position>_classic.pdf`, etc. |
+| Strategic package | `cv_files/strategic-package_<company>_<position>/` |
+
+**Example:** Target = Senior Backend at Stripe
+| File | Location |
+|------|----------|
+| Master | `cv_files/master.md` |
+| Changelog | `cv_files/CHANGELOG.md` |
+| Mold | `cv_files/cv_stripe_senior-backend.yaml` |
+| PDFs | `./cv_stripe_senior-backend_classic.pdf`, etc. |
+| Strategic | `cv_files/strategic-package_stripe_senior-backend/` |
 
 ---
 
