@@ -1,9 +1,9 @@
 ---
 name: cv-building
 description: >
-  End-to-end CV building pipeline: semantically accumulate career data → normalize to master doc →
-  apply quality-gated tailoring → render professional PDFs via RenderCV → generate strategic interview materials.
-  Zero-assumption input: accepts full biographies, draft CVs, fragments, LinkedIn exports, or conversation —
+  End-to-end CV building pipeline: semantically accumulate career data into a normalized master doc,
+  apply quality-gated tailoring to render professional PDFs via RenderCV, and generate strategic interview materials.
+  Zero-assumption input: accepts full biographies, draft CVs, fractals, LinkedIn exports, or conversation —
   always accumulating, never assuming completeness.
   Use for ANY CV/resume request: "build my CV", "create resume", "update my achievements",
   "add to my master", "generate cover letter", "prepare for interview", or "render CV PDF".
@@ -22,7 +22,7 @@ Think of each CV as a **mold** — a specific shape poured from the premix for a
 
 - **Premix (master.md)** — infinite potential, neutral, always accumulating. No tailoring lives here.
 - **Molds (cv.yaml)** — specific tailoring pulled from premix. Quality-gated, industry-appropriate, role-targeted.
-- **Zero-assumption input** — accepts anything: full biography, draft CV, fragments, LinkedIn paste, conversation. No format required.
+- **Zero-assumption input** — accepts anything: full biography, draft CV, fractals, LinkedIn paste, conversation. No format required.
 - **Sidecar changelog** — all additions/changes/removals tracked in `cv_files/CHANGELOG.md`. No VCS assumed.
 
 **Entry Points:**
@@ -44,7 +44,7 @@ Think of each CV as a **mold** — a specific shape poured from the premix for a
 Any Input → Semantic Accumulation → Master Normalization → Quality Gate (cv.yaml) → Package
      ↓              ↓                      ↓                      ↓                      ↓
 Free-form     Merge with existing     Organized, neutral     Tailored, criteria-    PDFs + strategic
-CV/fragments/ master doc              master doc             matched YAML           materials
+CV/fractals/  master doc              master doc             matched YAML           materials
 conversation
 ```
 

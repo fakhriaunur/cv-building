@@ -14,7 +14,7 @@ End-to-end CV building pipeline as a Claude Code skill. Semantically accumulate 
 Any Input → Semantic Accumulation → Master (premix) → Mold (cv.yaml) → Package
      ↓              ↓                    ↓                  ↓              ↓
 Free-form     Merge into          Neutral, growing    Tailored for    PDFs + strategic
-CV/fragments/ storage              career storage       target role    materials
+CV/fractals/  storage              career storage       target role    materials
 conversation
 ```
 
@@ -54,6 +54,12 @@ uv tool install "rendercv[full]"
 | Strategic materials | `cv_files/strategic-package_<company>_<position>/` |
 
 **Example:** `cv_files/cv_stripe_senior-backend.yaml` → `./cv_stripe_senior-backend_classic.pdf`
+
+## Credits
+
+Inspired by [fractal-cv-builder](https://github.com/jonathananolan/fractal-cv-builder/) —
+the original skill that proved engineers don't lack achievements, they lack a systematic
+way to remember and articulate them.
 
 ## License
 
