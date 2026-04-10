@@ -74,6 +74,18 @@ Accept any input and merge it into the growing knowledge base.
 4. **No completeness assumption** — master can be partial, sparse, or empty. Always ready for more.
 5. **Explicit removal only** — if user says "remove X" or "take out this role", delete from master and log in changelog. Never remove anything without explicit instruction.
 
+### Probing Questions
+
+When input is vague or brief, use targeted questions to excavate career details.
+**Question bank:** [references/master/question-bank.md](references/master/question-bank.md)
+
+Pick the most relevant questions per role rather than asking all of them. Focus on:
+- **Context:** What would break if you disappeared?
+- **Scale:** Users, throughput, data volumes
+- **Velocity:** What manual processes did you automate?
+- **Innovation:** What did you build/adopt before it was standard?
+- **Influence:** Who did you mentor? What patterns still stand?
+
 ### Detect Target Context (When Building CV)
 
 Ask (or detect from user input):
@@ -186,6 +198,8 @@ Every highlight must contain:
 4. Temporal context when impressive ("early 2023, before industry standard")
 
 For Level 2-3: Adapt density — numbers still matter but narrative structure is equally valued.
+
+**Quality bar reference:** See [references/build/before-after-example.md](references/build/before-after-example.md) for concrete before/after comparisons of CV bullets.
 
 ### 3d: Write cv.yaml (The Mold)
 

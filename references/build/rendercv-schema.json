@@ -1,2 +1,1165 @@
-{ "$defs": { "Alignment": { "enum": [ "left", "center", "right" ], "type": "string" }, "ArabicLocale": { "additionalProperties": false, "properties": { "language": { "const": "arabic", "default": "arabic", "description": "The language for your CV. The default value is `arabic`.", "title": "Language", "type": "string" }, "last_updated": { "default": "آخر تحديث في", "description": "Translation of \"Last updated in\". The default value is `آخر تحديث في`.", "title": "Last Updated", "type": "string" }, "month": { "default": "شهر", "description": "Translation of \"month\" (singular). The default value is `شهر`.", "title": "Month", "type": "string" }, "months": { "default": "أشهر", "description": "Translation of \"months\" (plural). The default value is `أشهر`.", "title": "Months", "type": "string" }, "year": { "default": "سنة", "description": "Translation of \"year\" (singular). The default value is `سنة`.", "title": "Year", "type": "string" }, "years": { "default": "سنوات", "description": "Translation of \"years\" (plural). The default value is `سنوات`.", "title": "Years", "type": "string" }, "present": { "default": "الحاضر", "description": "Translation of \"present\" for ongoing dates. The default value is `الحاضر`.", "title": "Present", "type": "string" }, "phrases": { "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__Phrases__2", "description": "Locale-specific phrases used in entry templates as placeholders." }, "month_abbreviations": { "default": [ "ينا", "فبر", "مار", "أبر", "ماي", "يون", "يول", "أغس", "سبت", "أكت", "نوف", "ديس" ], "description": "Month abbreviations (Jan-Dec).", "items": { "type": "string" }, "title": "Month Abbreviations", "type": "array" }, "month_names": { "default": [ "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر" ], "description": "Full month names (January-December).", "items": { "type": "string" }, "title": "Month Names", "type": "array" } }, "title": "ArabicLocale", "type": "object" }, "ArbitraryDate": { "anyOf": [ { "type": "integer" }, { "type": "string" } ] }, "BuiltInDesign": { "discriminator": { "mapping": { "classic": "#/$defs/ClassicTheme", "ember": "#/$defs/EmberTheme", "engineeringclassic": "#/$defs/EngineeringclassicTheme", "engineeringresumes": "#/$defs/EngineeringresumesTheme", "harvard": "#/$defs/HarvardTheme", "ink": "#/$defs/InkTheme", "moderncv": "#/$defs/ModerncvTheme", "opal": "#/$defs/OpalTheme", "sb2nov": "#/$defs/Sb2novTheme" }, "propertyName": "theme" }, "oneOf": [ { "$ref": "#/$defs/ClassicTheme" }, { "$ref": "#/$defs/EmberTheme" }, { "$ref": "#/$defs/EngineeringclassicTheme" }, { "$ref": "#/$defs/EngineeringresumesTheme" }, { "$ref": "#/$defs/HarvardTheme" }, { "$ref": "#/$defs/InkTheme" }, { "$ref": "#/$defs/ModerncvTheme" }, { "$ref": "#/$defs/OpalTheme" }, { "$ref": "#/$defs/Sb2novTheme" } ] }, "Bullet": { "enum": [ "●", "•", "◦", "-", "◆", "★", "■", "—", "○" ], "type": "string" }, "BulletEntry": { "additionalProperties": true, "description": null, "properties": { "bullet": { "examples": [ "Python, JavaScript, C++", "Excellent communication skills" ], "title": "Bullet", "type": "string" } }, "required": [ "bullet" ], "title": "BulletEntry", "type": "object" }, "ClassicTheme": { "additionalProperties": false, "properties": { "theme": { "const": "classic", "default": "classic", "title": "Theme", "type": "string" }, "page": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Page__1" }, "colors": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Colors__1" }, "typography": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Typography__1" }, "links": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Links__1" }, "header": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Header__1" }, "section_titles": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__SectionTitles__1" }, "sections": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Sections__1" }, "entries": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Entries__1" }, "templates": { "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Templates__1" } }, "title": "ClassicTheme", "type": "object" }, "CustomConnection": { "additionalProperties": false, "description": "User-defined contact method with custom icon and URL.\n\nWhy:\n Built-in social networks cover common platforms, but users need\n arbitrary contact methods (personal websites, custom platforms).\n CustomConnection provides a FontAwesome icon, display text, and\n optional URL for any contact channel.", "properties": { "fontawesome_icon": { "title": "Fontawesome Icon", "type": "string" }, "placeholder": { "title": "Placeholder", "type": "string" }, "url": { "anyOf": [ { "format": "uri", "maxLength": 2083, "minLength": 1, "type": "string" }, { "type": "null" } ], "title": "Url" } }, "required": [ "fontawesome_icon", "placeholder", "url" ], "title": "CustomConnection", "type": "object" }, "Cv": { "additionalProperties": false, "properties": { "name": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "John Doe", "Jane Smith" ], "title": "Name" }, "headline": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Software Engineer", "Data Scientist", "Product Manager" ], "title": "Headline" }, "location": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "New York, NY", "London, UK", "Istanbul, Türkiye" ], "title": "Location" }, "email": { "default": null, "description": "You can provide multiple emails as a list.", "examples": [ "john.doe@example.com", [ "john.doe.1@example.com", "john.doe.2@example.com" ] ], "title": "Email" }, "photo": { "anyOf": [ { "$ref": "#/$defs/ExistingPathRelativeToInput" }, { "format": "uri", "maxLength": 2083, "minLength": 1, "type": "string" }, { "type": "null" } ], "default": null, "description": "Photo file path (relative to the YAML file) or a URL.", "examples": [ "photo.jpg", "images/profile.png", "https://example.com/photo.jpg" ], "title": "Photo" }, "phone": { "default": null, "description": "Your phone number with country code in international format (e.g., +1 for USA, +44 for UK). The display format in the output is controlled by `design.header.connections.phone_number_format`. You can provide multiple numbers as a list.", "examples": [ "+1-234-567-8900", [ "+1-234-567-8900", "+44 20 1234 5678" ] ], "title": "Phone" }, "website": { "default": null, "description": "You can provide multiple URLs as a list.", "examples": [ "https://johndoe.com", [ "https://johndoe.com", "https://www.janesmith.dev" ] ], "title": "Website" }, "social_networks": { "anyOf": [ { "items": { "$ref": "#/$defs/SocialNetwork" }, "type": "array" }, { "type": "null" } ], "default": null, "title": "Social Networks" }, "custom_connections": { "anyOf": [ { "items": { "$ref": "#/$defs/CustomConnection" }, "type": "array" }, { "type": "null" } ], "default": null, "description": "Additional header connections you define yourself. Each item has a `placeholder` (the displayed text), an optional `url`, and the Font Awesome icon name to render (from https://fontawesome.com/search).", "examples": [ [ { "fontawesome_icon": "calendar-days", "placeholder": "Book a call", "url": "https://cal.com/johndoe" } ] ], "title": "Custom Connections" }, "sections": { "anyOf": [ { "additionalProperties": { "$ref": "#/$defs/Section" }, "type": "object" }, { "type": "null" } ], "default": null, "description": "The sections of your CV. Keys are section titles (e.g., Experience, Education), and values are lists of entries. Entry types are automatically detected based on their fields.", "examples": [ { "Education": "...", "Experience": "...", "Projects": "...", "Skills": "..." } ], "title": "Sections" } }, "title": "Cv", "type": "object" }, "EducationEntry": { "additionalProperties": true, "description": null, "properties": { "institution": { "examples": [ "Boğaziçi University", "MIT", "Harvard University" ], "title": "Institution", "type": "string" }, "area": { "description": "Field of study or major.", "examples": [ "Mechanical Engineering", "Computer Science", "Electrical Engineering" ], "title": "Area", "type": "string" }, "degree": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "BS", "BA", "PhD", "MS" ], "title": "Degree" }, "date": { "anyOf": [ { "$ref": "#/$defs/ArbitraryDate" }, { "type": "null" } ], "default": null, "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.", "examples": [ "2020-09-24", "2020-09", "2020", "Fall 2023", "Summer 2020" ] }, "start_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "type": "null" } ], "default": null, "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.", "examples": [ "2020-09-24", "2020-09", "2020" ] }, "end_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "const": "present", "type": "string" }, { "type": "null" } ], "default": null, "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.", "examples": [ "2024-05-20", "2024-05", "2024", "present" ], "title": "End Date" }, "location": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Istanbul, Türkiye", "New York, NY", "Remote" ], "title": "Location" }, "summary": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Led a team of 5 engineers to develop innovative solutions.", "Completed advanced coursework in machine learning and artificial intelligence." ], "title": "Summary" }, "highlights": { "anyOf": [ { "items": { "type": "string" }, "type": "array" }, { "type": "null" } ], "default": null, "description": "Bullet points for key achievements, responsibilities, or contributions.", "examples": [ [ "Increased system performance by 40% through optimization.", "Mentored 3 junior developers and conducted code reviews.", "Implemented CI/CD pipeline reducing deployment time by 60%." ] ], "title": "Highlights" } }, "required": [ "institution", "area" ], "title": "EducationEntry", "type": "object" }, "ExperienceEntry": { "additionalProperties": true, "description": null, "properties": { "company": { "examples": [ "Microsoft", "Google", "Princeton Plasma Physics Laboratory" ], "title": "Company", "type": "string" }, "position": { "examples": [ "Software Engineer", "Research Assistant", "Project Manager" ], "title": "Position", "type": "string" }, "date": { "anyOf": [ { "$ref": "#/$defs/ArbitraryDate" }, { "type": "null" } ], "default": null, "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.", "examples": [ "2020-09-24", "2020-09", "2020", "Fall 2023", "Summer 2020" ] }, "start_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "type": "null" } ], "default": null, "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.", "examples": [ "2020-09-24", "2020-09", "2020" ] }, "end_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "const": "present", "type": "string" }, { "type": "null" } ], "default": null, "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.", "examples": [ "2024-05-20", "2024-05", "2024", "present" ], "title": "End Date" }, "location": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Istanbul, Türkiye", "New York, NY", "Remote" ], "title": "Location" }, "summary": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Led a team of 5 engineers to develop innovative solutions.", "Completed advanced coursework in machine learning and artificial intelligence." ], "title": "Summary" }, "highlights": { "anyOf": [ { "items": { "type": "string" }, "type": "array" }, { "type": "null" } ], "default": null, "description": "Bullet points for key achievements, responsibilities, or contributions.", "examples": [ [ "Increased system performance by 40% through optimization.", "Mentored 3 junior developers and conducted code reviews.", "Implemented CI/CD pipeline reducing deployment time by 60%." ] ], "title": "Highlights" } }, "required": [ "company", "position" ], "title": "ExperienceEntry", "type": "object" }, "ExactDate": { "anyOf": [ { "type": "string" }, { "type": "integer" } ] }, "ExistingPathRelativeToInput": { "format": "path", "type": "string" }, "NormalEntry": { "additionalProperties": true, "description": null, "properties": { "name": { "examples": [ "AWS Certified Solutions Architect", "Best Paper Award" ], "title": "Name", "type": "string" }, "date": { "anyOf": [ { "$ref": "#/$defs/ArbitraryDate" }, { "type": "null" } ], "default": null, "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.", "examples": [ "2020-09-24", "2020-09", "2020", "Fall 2023", "Summer 2020" ] }, "start_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "type": "null" } ], "default": null, "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.", "examples": [ "2020-09-24", "2020-09", "2020" ] }, "end_date": { "anyOf": [ { "$ref": "#/$defs/ExactDate" }, { "const": "present", "type": "string" }, { "type": "null" } ], "default": null, "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.", "examples": [ "2024-05-20", "2024-05", "2024", "present" ], "title": "End Date" }, "location": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Istanbul, Türkiye", "New York, NY", "Remote" ], "title": "Location" }, "label": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "AWS", "NeurIPS 2024" ], "title": "Label" }, "url": { "anyOf": [ { "format": "uri", "maxLength": 2083, "minLength": 1, "type": "string" }, { "type": "null" } ], "default": null, "description": "A URL associated with this entry.", "examples": [ "https://example.com/certification" ], "title": "Url" }, "summary": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "examples": [ "Led a team of 5 engineers to develop innovative solutions.", "Completed advanced coursework in machine learning and artificial intelligence." ], "title": "Summary" }, "highlights": { "anyOf": [ { "items": { "type": "string" }, "type": "array" }, { "type": "null" } ], "default": null, "description": "Bullet points for key achievements, responsibilities, or contributions.", "examples": [ [ "Increased system performance by 40% through optimization.", "Mentored 3 junior developers and conducted code reviews.", "Implemented CI/CD pipeline reducing deployment time by 60%." ] ], "title": "Highlights" } }, "required": [ "name" ], "title": "NormalEntry", "type": "object" }, "OneLineEntry": { "additionalProperties": true, "description": null, "properties": { "label": { "examples": [ "AWS, GCP, Azure, Kubernetes, Docker" ], "title": "Label", "type": "string" } }, "required": [ "label" ], "title": "OneLineEntry", "type": "object" }, "PublicationEntry": { "additionalProperties": true, "description": null, "properties": { "title": { "examples": [ "Deep Learning for Computer Vision" ], "title": "Title", "type": "string" }, "authors": { "examples": [ [ "John Doe", "Jane Smith" ] ], "items": { "type": "string" }, "title": "Authors", "type": "array" }, "doi": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "title": "Doi" }, "url": { "anyOf": [ { "format": "uri", "maxLength": 2083, "minLength": 1, "type": "string" }, { "type": "null" } ], "default": null, "title": "Url" }, "journal": { "anyOf": [ { "type": "string" }, { "type": "null" } ], "default": null, "title": "Journal" }, "date": { "anyOf": [ { "$ref": "#/$defs/ArbitraryDate" }, { "type": "null" } ], "default": null, "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.", "examples": [ "2020-09-24", "2020-09", "2020", "Fall 2023", "Summer 2020" ] } }, "required": [ "title", "authors" ], "title": "PublicationEntry", "type": "object" }, "Section": { "items": { "anyOf": [ { "$ref": "#/$defs/BulletEntry" }, { "$ref": "#/$defs/NumberedEntry" }, { "$ref": "#/$defs/ReversedNumberedEntry" }, { "$ref": "#/$defs/EducationEntry" }, { "$ref": "#/$defs/ExperienceEntry" }, { "$ref": "#/$defs/NormalEntry" }, { "$ref": "#/$defs/OneLineEntry" }, { "$ref": "#/$defs/TextEntry" }, { "$ref": "#/$defs/PublicationEntry" } ] }, "type": "array" }, "SocialNetwork": { "additionalProperties": false, "properties": { "network": { "enum": [ "LinkedIn", "GitHub", "Twitter", "X", "Bluesky", "Instagram", "Facebook", "YouTube", "TikTok", "Pinterest", "Reddit", "GitLab", "Bitbucket", "StackOverflow", "Medium", "Substack", "Quora", "ResearchGate", "ORCID", "Google Scholar" ], "type": "string" }, "username": { "type": "string" } }, "required": [ "network", "username" ], "title": "SocialNetwork", "type": "object" }, "TextEntry": { "additionalProperties": true, "description": null, "properties": { "text": { "examples": [ "This is a paragraph of text for the CV section." ], "title": "Text", "type": "string" } }, "required": [ "text" ], "title": "TextEntry", "type": "object" } }, "properties": { "cv": { "$ref": "#/$defs/Cv" }, "design": { "anyOf": [ { "$ref": "#/$defs/BuiltInDesign" }, { "type": "object" } ] } }, "required": [ "cv" ], "title": "RenderCV YAML Schema", "type": "object" }
+{
+    "$defs": {
+        "Alignment": {
+            "enum": [
+                "left",
+                "center",
+                "right"
+            ],
+            "type": "string"
+        },
+        "ArabicLocale": {
+            "additionalProperties": false,
+            "properties": {
+                "language": {
+                    "const": "arabic",
+                    "default": "arabic",
+                    "description": "The language for your CV. The default value is `arabic`.",
+                    "title": "Language",
+                    "type": "string"
+                },
+                "last_updated": {
+                    "default": "\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b \u0641\u064a",
+                    "description": "Translation of \"Last updated in\". The default value is `\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b \u0641\u064a`.",
+                    "title": "Last Updated",
+                    "type": "string"
+                },
+                "month": {
+                    "default": "\u0634\u0647\u0631",
+                    "description": "Translation of \"month\" (singular). The default value is `\u0634\u0647\u0631`.",
+                    "title": "Month",
+                    "type": "string"
+                },
+                "months": {
+                    "default": "\u0623\u0634\u0647\u0631",
+                    "description": "Translation of \"months\" (plural). The default value is `\u0623\u0634\u0647\u0631`.",
+                    "title": "Months",
+                    "type": "string"
+                },
+                "year": {
+                    "default": "\u0633\u0646\u0629",
+                    "description": "Translation of \"year\" (singular). The default value is `\u0633\u0646\u0629`.",
+                    "title": "Year",
+                    "type": "string"
+                },
+                "years": {
+                    "default": "\u0633\u0646\u0648\u0627\u062a",
+                    "description": "Translation of \"years\" (plural). The default value is `\u0633\u0646\u0648\u0627\u062a`.",
+                    "title": "Years",
+                    "type": "string"
+                },
+                "present": {
+                    "default": "\u0627\u0644\u062d\u0627\u0636\u0631",
+                    "description": "Translation of \"present\" for ongoing dates. The default value is `\u0627\u0644\u062d\u0627\u0636\u0631`.",
+                    "title": "Present",
+                    "type": "string"
+                },
+                "phrases": {
+                    "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__Phrases__2",
+                    "description": "Locale-specific phrases used in entry templates as placeholders."
+                },
+                "month_abbreviations": {
+                    "default": [
+                        "\u064a\u0646\u0627",
+                        "\u0641\u0628\u0631",
+                        "\u0645\u0627\u0631",
+                        "\u0623\u0628\u0631",
+                        "\u0645\u0627\u064a",
+                        "\u064a\u0648\u0646",
+                        "\u064a\u0648\u0644",
+                        "\u0623\u063a\u0633",
+                        "\u0633\u0628\u062a",
+                        "\u0623\u0643\u062a",
+                        "\u0646\u0648\u0641",
+                        "\u062f\u064a\u0633"
+                    ],
+                    "description": "Month abbreviations (Jan-Dec).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Month Abbreviations",
+                    "type": "array"
+                },
+                "month_names": {
+                    "default": [
+                        "\u064a\u0646\u0627\u064a\u0631",
+                        "\u0641\u0628\u0631\u0627\u064a\u0631",
+                        "\u0645\u0627\u0631\u0633",
+                        "\u0623\u0628\u0631\u064a\u0644",
+                        "\u0645\u0627\u064a\u0648",
+                        "\u064a\u0648\u0646\u064a\u0648",
+                        "\u064a\u0648\u0644\u064a\u0648",
+                        "\u0623\u063a\u0633\u0637\u0633",
+                        "\u0633\u0628\u062a\u0645\u0628\u0631",
+                        "\u0623\u0643\u062a\u0648\u0628\u0631",
+                        "\u0646\u0648\u0641\u0645\u0628\u0631",
+                        "\u062f\u064a\u0633\u0645\u0628\u0631"
+                    ],
+                    "description": "Full month names (January-December).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Month Names",
+                    "type": "array"
+                }
+            },
+            "title": "ArabicLocale",
+            "type": "object"
+        },
+        "ArbitraryDate": {
+            "anyOf": [
+                {
+                    "type": "integer"
+                },
+                {
+                    "type": "string"
+                }
+            ]
+        },
+        "BuiltInDesign": {
+            "discriminator": {
+                "mapping": {
+                    "classic": "#/$defs/ClassicTheme",
+                    "ember": "#/$defs/EmberTheme",
+                    "engineeringclassic": "#/$defs/EngineeringclassicTheme",
+                    "engineeringresumes": "#/$defs/EngineeringresumesTheme",
+                    "harvard": "#/$defs/HarvardTheme",
+                    "ink": "#/$defs/InkTheme",
+                    "moderncv": "#/$defs/ModerncvTheme",
+                    "opal": "#/$defs/OpalTheme",
+                    "sb2nov": "#/$defs/Sb2novTheme"
+                },
+                "propertyName": "theme"
+            },
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/ClassicTheme"
+                },
+                {
+                    "$ref": "#/$defs/EmberTheme"
+                },
+                {
+                    "$ref": "#/$defs/EngineeringclassicTheme"
+                },
+                {
+                    "$ref": "#/$defs/EngineeringresumesTheme"
+                },
+                {
+                    "$ref": "#/$defs/HarvardTheme"
+                },
+                {
+                    "$ref": "#/$defs/InkTheme"
+                },
+                {
+                    "$ref": "#/$defs/ModerncvTheme"
+                },
+                {
+                    "$ref": "#/$defs/OpalTheme"
+                },
+                {
+                    "$ref": "#/$defs/Sb2novTheme"
+                }
+            ]
+        },
+        "Bullet": {
+            "enum": [
+                "\u25cf",
+                "\u2022",
+                "\u25e6",
+                "-",
+                "\u25c6",
+                "\u2605",
+                "\u25a0",
+                "\u2014",
+                "\u25cb"
+            ],
+            "type": "string"
+        },
+        "BulletEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "bullet": {
+                    "examples": [
+                        "Python, JavaScript, C++",
+                        "Excellent communication skills"
+                    ],
+                    "title": "Bullet",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "bullet"
+            ],
+            "title": "BulletEntry",
+            "type": "object"
+        },
+        "ClassicTheme": {
+            "additionalProperties": false,
+            "properties": {
+                "theme": {
+                    "const": "classic",
+                    "default": "classic",
+                    "title": "Theme",
+                    "type": "string"
+                },
+                "page": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Page__1"
+                },
+                "colors": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Colors__1"
+                },
+                "typography": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Typography__1"
+                },
+                "links": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Links__1"
+                },
+                "header": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Header__1"
+                },
+                "section_titles": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__SectionTitles__1"
+                },
+                "sections": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Sections__1"
+                },
+                "entries": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Entries__1"
+                },
+                "templates": {
+                    "$ref": "#/$defs/rendercv__schema__models__design__classic_theme__Templates__1"
+                }
+            },
+            "title": "ClassicTheme",
+            "type": "object"
+        },
+        "CustomConnection": {
+            "additionalProperties": false,
+            "description": "User-defined contact method with custom icon and URL.\n\nWhy:\n Built-in social networks cover common platforms, but users need\n arbitrary contact methods (personal websites, custom platforms).\n CustomConnection provides a FontAwesome icon, display text, and\n optional URL for any contact channel.",
+            "properties": {
+                "fontawesome_icon": {
+                    "title": "Fontawesome Icon",
+                    "type": "string"
+                },
+                "placeholder": {
+                    "title": "Placeholder",
+                    "type": "string"
+                },
+                "url": {
+                    "anyOf": [
+                        {
+                            "format": "uri",
+                            "maxLength": 2083,
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "title": "Url"
+                }
+            },
+            "required": [
+                "fontawesome_icon",
+                "placeholder",
+                "url"
+            ],
+            "title": "CustomConnection",
+            "type": "object"
+        },
+        "Cv": {
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "John Doe",
+                        "Jane Smith"
+                    ],
+                    "title": "Name"
+                },
+                "headline": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Software Engineer",
+                        "Data Scientist",
+                        "Product Manager"
+                    ],
+                    "title": "Headline"
+                },
+                "location": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "New York, NY",
+                        "London, UK",
+                        "Istanbul, T\u00fcrkiye"
+                    ],
+                    "title": "Location"
+                },
+                "email": {
+                    "default": null,
+                    "description": "You can provide multiple emails as a list.",
+                    "examples": [
+                        "john.doe@example.com",
+                        [
+                            "john.doe.1@example.com",
+                            "john.doe.2@example.com"
+                        ]
+                    ],
+                    "title": "Email"
+                },
+                "photo": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExistingPathRelativeToInput"
+                        },
+                        {
+                            "format": "uri",
+                            "maxLength": 2083,
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Photo file path (relative to the YAML file) or a URL.",
+                    "examples": [
+                        "photo.jpg",
+                        "images/profile.png",
+                        "https://example.com/photo.jpg"
+                    ],
+                    "title": "Photo"
+                },
+                "phone": {
+                    "default": null,
+                    "description": "Your phone number with country code in international format (e.g., +1 for USA, +44 for UK). The display format in the output is controlled by `design.header.connections.phone_number_format`. You can provide multiple numbers as a list.",
+                    "examples": [
+                        "+1-234-567-8900",
+                        [
+                            "+1-234-567-8900",
+                            "+44 20 1234 5678"
+                        ]
+                    ],
+                    "title": "Phone"
+                },
+                "website": {
+                    "default": null,
+                    "description": "You can provide multiple URLs as a list.",
+                    "examples": [
+                        "https://johndoe.com",
+                        [
+                            "https://johndoe.com",
+                            "https://www.janesmith.dev"
+                        ]
+                    ],
+                    "title": "Website"
+                },
+                "social_networks": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "$ref": "#/$defs/SocialNetwork"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "title": "Social Networks"
+                },
+                "custom_connections": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "$ref": "#/$defs/CustomConnection"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Additional header connections you define yourself. Each item has a `placeholder` (the displayed text), an optional `url`, and the Font Awesome icon name to render (from https://fontawesome.com/search).",
+                    "examples": [
+                        [
+                            {
+                                "fontawesome_icon": "calendar-days",
+                                "placeholder": "Book a call",
+                                "url": "https://cal.com/johndoe"
+                            }
+                        ]
+                    ],
+                    "title": "Custom Connections"
+                },
+                "sections": {
+                    "anyOf": [
+                        {
+                            "additionalProperties": {
+                                "$ref": "#/$defs/Section"
+                            },
+                            "type": "object"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The sections of your CV. Keys are section titles (e.g., Experience, Education), and values are lists of entries. Entry types are automatically detected based on their fields.",
+                    "examples": [
+                        {
+                            "Education": "...",
+                            "Experience": "...",
+                            "Projects": "...",
+                            "Skills": "..."
+                        }
+                    ],
+                    "title": "Sections"
+                }
+            },
+            "title": "Cv",
+            "type": "object"
+        },
+        "EducationEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "institution": {
+                    "examples": [
+                        "Bo\u011fazi\u00e7i University",
+                        "MIT",
+                        "Harvard University"
+                    ],
+                    "title": "Institution",
+                    "type": "string"
+                },
+                "area": {
+                    "description": "Field of study or major.",
+                    "examples": [
+                        "Mechanical Engineering",
+                        "Computer Science",
+                        "Electrical Engineering"
+                    ],
+                    "title": "Area",
+                    "type": "string"
+                },
+                "degree": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "BS",
+                        "BA",
+                        "PhD",
+                        "MS"
+                    ],
+                    "title": "Degree"
+                },
+                "date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ArbitraryDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020",
+                        "Fall 2023",
+                        "Summer 2020"
+                    ]
+                },
+                "start_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020"
+                    ]
+                },
+                "end_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "const": "present",
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.",
+                    "examples": [
+                        "2024-05-20",
+                        "2024-05",
+                        "2024",
+                        "present"
+                    ],
+                    "title": "End Date"
+                },
+                "location": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Istanbul, T\u00fcrkiye",
+                        "New York, NY",
+                        "Remote"
+                    ],
+                    "title": "Location"
+                },
+                "summary": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Led a team of 5 engineers to develop innovative solutions.",
+                        "Completed advanced coursework in machine learning and artificial intelligence."
+                    ],
+                    "title": "Summary"
+                },
+                "highlights": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Bullet points for key achievements, responsibilities, or contributions.",
+                    "examples": [
+                        [
+                            "Increased system performance by 40% through optimization.",
+                            "Mentored 3 junior developers and conducted code reviews.",
+                            "Implemented CI/CD pipeline reducing deployment time by 60%."
+                        ]
+                    ],
+                    "title": "Highlights"
+                }
+            },
+            "required": [
+                "institution",
+                "area"
+            ],
+            "title": "EducationEntry",
+            "type": "object"
+        },
+        "ExperienceEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "company": {
+                    "examples": [
+                        "Microsoft",
+                        "Google",
+                        "Princeton Plasma Physics Laboratory"
+                    ],
+                    "title": "Company",
+                    "type": "string"
+                },
+                "position": {
+                    "examples": [
+                        "Software Engineer",
+                        "Research Assistant",
+                        "Project Manager"
+                    ],
+                    "title": "Position",
+                    "type": "string"
+                },
+                "date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ArbitraryDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020",
+                        "Fall 2023",
+                        "Summer 2020"
+                    ]
+                },
+                "start_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020"
+                    ]
+                },
+                "end_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "const": "present",
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.",
+                    "examples": [
+                        "2024-05-20",
+                        "2024-05",
+                        "2024",
+                        "present"
+                    ],
+                    "title": "End Date"
+                },
+                "location": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Istanbul, T\u00fcrkiye",
+                        "New York, NY",
+                        "Remote"
+                    ],
+                    "title": "Location"
+                },
+                "summary": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Led a team of 5 engineers to develop innovative solutions.",
+                        "Completed advanced coursework in machine learning and artificial intelligence."
+                    ],
+                    "title": "Summary"
+                },
+                "highlights": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Bullet points for key achievements, responsibilities, or contributions.",
+                    "examples": [
+                        [
+                            "Increased system performance by 40% through optimization.",
+                            "Mentored 3 junior developers and conducted code reviews.",
+                            "Implemented CI/CD pipeline reducing deployment time by 60%."
+                        ]
+                    ],
+                    "title": "Highlights"
+                }
+            },
+            "required": [
+                "company",
+                "position"
+            ],
+            "title": "ExperienceEntry",
+            "type": "object"
+        },
+        "ExactDate": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "integer"
+                }
+            ]
+        },
+        "ExistingPathRelativeToInput": {
+            "format": "path",
+            "type": "string"
+        },
+        "NormalEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "name": {
+                    "examples": [
+                        "AWS Certified Solutions Architect",
+                        "Best Paper Award"
+                    ],
+                    "title": "Name",
+                    "type": "string"
+                },
+                "date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ArbitraryDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020",
+                        "Fall 2023",
+                        "Summer 2020"
+                    ]
+                },
+                "start_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The start date in YYYY-MM-DD, YYYY-MM, or YYYY format.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020"
+                    ]
+                },
+                "end_date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ExactDate"
+                        },
+                        {
+                            "const": "present",
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The end date in YYYY-MM-DD, YYYY-MM, or YYYY format. Use \"present\" for ongoing events, or omit it to indicate the event is ongoing.",
+                    "examples": [
+                        "2024-05-20",
+                        "2024-05",
+                        "2024",
+                        "present"
+                    ],
+                    "title": "End Date"
+                },
+                "location": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Istanbul, T\u00fcrkiye",
+                        "New York, NY",
+                        "Remote"
+                    ],
+                    "title": "Location"
+                },
+                "label": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "AWS",
+                        "NeurIPS 2024"
+                    ],
+                    "title": "Label"
+                },
+                "url": {
+                    "anyOf": [
+                        {
+                            "format": "uri",
+                            "maxLength": 2083,
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "A URL associated with this entry.",
+                    "examples": [
+                        "https://example.com/certification"
+                    ],
+                    "title": "Url"
+                },
+                "summary": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "examples": [
+                        "Led a team of 5 engineers to develop innovative solutions.",
+                        "Completed advanced coursework in machine learning and artificial intelligence."
+                    ],
+                    "title": "Summary"
+                },
+                "highlights": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "Bullet points for key achievements, responsibilities, or contributions.",
+                    "examples": [
+                        [
+                            "Increased system performance by 40% through optimization.",
+                            "Mentored 3 junior developers and conducted code reviews.",
+                            "Implemented CI/CD pipeline reducing deployment time by 60%."
+                        ]
+                    ],
+                    "title": "Highlights"
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "title": "NormalEntry",
+            "type": "object"
+        },
+        "OneLineEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "label": {
+                    "examples": [
+                        "AWS, GCP, Azure, Kubernetes, Docker"
+                    ],
+                    "title": "Label",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "label"
+            ],
+            "title": "OneLineEntry",
+            "type": "object"
+        },
+        "PublicationEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "title": {
+                    "examples": [
+                        "Deep Learning for Computer Vision"
+                    ],
+                    "title": "Title",
+                    "type": "string"
+                },
+                "authors": {
+                    "examples": [
+                        [
+                            "John Doe",
+                            "Jane Smith"
+                        ]
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "title": "Authors",
+                    "type": "array"
+                },
+                "doi": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "title": "Doi"
+                },
+                "url": {
+                    "anyOf": [
+                        {
+                            "format": "uri",
+                            "maxLength": 2083,
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "title": "Url"
+                },
+                "journal": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "title": "Journal"
+                },
+                "date": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ArbitraryDate"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": null,
+                    "description": "The date of this event in YYYY-MM-DD, YYYY-MM, or YYYY format, or any custom text like 'Fall 2023'. Use this for single-day or imprecise dates. For date ranges, use `start_date` and `end_date` instead.",
+                    "examples": [
+                        "2020-09-24",
+                        "2020-09",
+                        "2020",
+                        "Fall 2023",
+                        "Summer 2020"
+                    ]
+                }
+            },
+            "required": [
+                "title",
+                "authors"
+            ],
+            "title": "PublicationEntry",
+            "type": "object"
+        },
+        "Section": {
+            "items": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/BulletEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/NumberedEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/ReversedNumberedEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/EducationEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/ExperienceEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/NormalEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/OneLineEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/TextEntry"
+                    },
+                    {
+                        "$ref": "#/$defs/PublicationEntry"
+                    }
+                ]
+            },
+            "type": "array"
+        },
+        "SocialNetwork": {
+            "additionalProperties": false,
+            "properties": {
+                "network": {
+                    "enum": [
+                        "LinkedIn",
+                        "GitHub",
+                        "Twitter",
+                        "X",
+                        "Bluesky",
+                        "Instagram",
+                        "Facebook",
+                        "YouTube",
+                        "TikTok",
+                        "Pinterest",
+                        "Reddit",
+                        "GitLab",
+                        "Bitbucket",
+                        "StackOverflow",
+                        "Medium",
+                        "Substack",
+                        "Quora",
+                        "ResearchGate",
+                        "ORCID",
+                        "Google Scholar"
+                    ],
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "network",
+                "username"
+            ],
+            "title": "SocialNetwork",
+            "type": "object"
+        },
+        "TextEntry": {
+            "additionalProperties": true,
+            "description": null,
+            "properties": {
+                "text": {
+                    "examples": [
+                        "This is a paragraph of text for the CV section."
+                    ],
+                    "title": "Text",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "text"
+            ],
+            "title": "TextEntry",
+            "type": "object"
+        }
+    },
+    "properties": {
+        "cv": {
+            "$ref": "#/$defs/Cv"
+        },
+        "design": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/BuiltInDesign"
+                },
+                {
+                    "type": "object"
+                }
+            ]
+        }
+    },
+    "required": [
+        "cv"
+    ],
+    "title": "RenderCV YAML Schema",
+    "type": "object"
 }

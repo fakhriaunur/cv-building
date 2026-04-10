@@ -8,8 +8,7 @@ handled separately by each theme's `design.yaml`.
 ```yaml
 cv:
   name: "Full Name"
-  label: "Positioning Phrase 1 | Phrase 2 | Phrase 3"
-  summary: "2-3 sentence executive summary in quotes"
+  headline: "Positioning Phrase 1 | Phrase 2 | Phrase 3"
   location: "City, State/Country"
   email: user@example.com
   phone: "+1 555 123 4567"
@@ -61,15 +60,3 @@ cv:
   - Objects with `bullet` key → bullet entries (for value propositions, community, etc.)
 - **No design in cv.yaml**: Colors, fonts, margins, and layout are in each theme's `design.yaml`.
 - **Phone**: Wrap in quotes if it starts with `+`.
-
-## Available Themes
-
-Each `cv_*` directory in the project root contains a `design.yaml` and a template folder:
-
-| Directory     | Style                                 |
-| ------------- | ------------------------------------- |
-| cv_classic    | Blue accents, partial line dividers   |
-| cv_moderncv   | Slate accents, moderncv-style headers |
-| cv_engclassic | Teal accents, full line dividers      |
-| cv_engresumes | Maroon accents, no line dividers      |
-| cv_sb2nov     | Black text, full dividers, minimal    |
