@@ -62,6 +62,18 @@ If `cv_files/master.md` doesn't exist:
 3. Create `cv_files/CHANGELOG.md` with a header and first entry
 4. Proceed with accumulation as normal
 
+### Multi-Persona (Optional)
+
+If the user needs separate identities (stage name, anon web3 identity, pen name),
+use suffixed master docs: `cv_files/master_<persona>.md`.
+
+- `cv_files/master_stage-name.md` — Actor's public identity
+- `cv_files/master_anon.md` — Anon web3/DAO resume
+- `cv_files/master_real-name.md` — Personal identity
+
+Each persona gets its own master and changelog. Cross-persona accumulation is never assumed.
+If in doubt, default to single `master.md`.
+
 ### Input Types (No Assumptions)
 
 | Input | Example | How to Handle |
@@ -72,7 +84,7 @@ If `cv_files/master.md` doesn't exist:
 | **Fragments** | "I also led a team of 5 at Company X" | Add to existing role or create new |
 | **LinkedIn export** | JSON or text from LinkedIn | Parse structured data |
 | **Conversation** | User describes achievements in chat | Extract and structure in real-time |
-| **Correction** | "Actually my end date was March, not February" | Update existing, log in changelog |
+| **Correction** | "Actually my end date was March, not February" | Confirm, update existing, log in changelog |
 
 ### Accumulation Rules
 
@@ -81,6 +93,8 @@ If `cv_files/master.md` doesn't exist:
 3. **Track everything** — every addition/change/removal logged in changelog
 4. **No completeness assumption** — master can be partial, sparse, or empty. Always ready for more.
 5. **Explicit removal only** — if user says "remove X" or "take out this role", delete from master and log in changelog. Never remove anything without explicit instruction.
+6. **Confirm corrections** — when the user corrects existing info, acknowledge the change before applying: *"Understood, updating [field] from [old value] to [new value]."* Replace the value entirely (master is current truth, not a history doc), and log the change in the changelog.
+7. **Detect and merge recurring details** — when new input overlaps with existing entries (same company, same role, overlapping dates), enrich the existing entry instead of creating a duplicate. Confirm before merging: *"This looks like it overlaps with your [Role] at [Company]. Should I add these details to the existing entry, or is this a different position?"* This prevents accidental double-entry from typos or fragmented input (merge conflicts).
 
 ### Probing Questions
 
@@ -228,6 +242,8 @@ Write the file following the exact RenderCV schema.
 
 **Schema Reference:** See [references/build/rendercv-schema.json](references/build/rendercv-schema.json)
 
+**Complete Examples:** See [references/molds/](references/molds/) for fully renderable sample CVs and design files from the official rendercv-skill.
+
 **YAML Structure:**
 ```yaml
 cv:
@@ -262,13 +278,20 @@ cv:
 ```
 
 **Key Rules:**
-- Dates: Use `YYYY-MM` (e.g., `2023-07`) or `YYYY` for education. Use `present` for current roles.
-- Markdown: `**bold**` is supported. Other markdown is not rendered.
-- Quotes: Wrap strings with colons or special characters in double quotes.
-- No design in cv.yaml: Colors, fonts, layout are set during rendering.
-- Phone numbers with `+` must be quoted.
+- **Dates:** Use `start_date`/`end_date` with `YYYY-MM` or `YYYY`. Use `end_date: present` for current roles. `date` (free-form) and `start_date`/`end_date` are mutually exclusive. If only `start_date` is given, `end_date` defaults to `present`.
+- **Markdown:** `**bold**`, `*italic*`, `[link](url)` are supported in strings. Block-level markdown (headers, lists, code blocks) is not rendered. Raw Typst commands and math (`$$f(x)$$`) also pass through.
+- **Quotes:** **ALWAYS quote strings containing a colon (`:`).** This is the most common cause of invalid YAML. When in doubt, quote.
+- **Phone:** E.164 international format only (`+15551234567`). Never invent — only include if user provides it.
+- **Bullet characters:** Only these are valid: `●`, `•`, `◦`, `-`, `◆`, `★`, `■`, `—`, `○`. Do not use en-dash (`–`), `>`, or `*`.
+- **Section titles:** `snake_case` keys auto-capitalize (`work_experience` → "Work Experience"). Keys with spaces or uppercase are used as-is.
+- **Publication authors:** Use `*Name*` (single asterisks) to highlight the CV owner in author lists.
+- **Nested highlights:** Sub-bullets are supported via indentation under `highlights:`.
+- **No design in cv.yaml:** Colors, fonts, margins, and layout are set during rendering via `--design.theme` or a separate `design.yaml`.
 
 Write `cv_files/cv_<company>_<position>.yaml`.
+
+**For complete RenderCV schema, design patterns, CLI reference, and locale support:**
+Install the official [rendercv-skill](https://github.com/rendercv/rendercv-skill/) — this skill's RenderCV integration is aligned to it for correctness.
 
 ---
 
@@ -282,19 +305,33 @@ Generate all output artifacts.
 | Theme | Style |
 |-------|-------|
 | `classic` | Blue accents, partial line dividers |
-| `moderncv` | Slate accents, moderncv-style headers |
+| `harvard` | Traditional academic, black text, centered |
+| `engineeringresumes` | Maroon accents, no dividers, compact |
 | `engineeringclassic` | Teal accents, full line dividers |
-| `engineeringresumes` | Maroon accents, no line dividers |
 | `sb2nov` | Black text, full dividers, minimal |
-| `ember` | Warm accents, modern feel |
-| `harvard` | Traditional academic style |
-| `ink` | Minimalist black and white |
-| `opal` | Soft, elegant typography |
+| `moderncv` | Slate accents, moderncv-style headers |
+
+For complete theme design options, see the [rendercv-skill](https://github.com/rendercv/rendercv-skill/) reference.
 
 **To render a single theme:**
 ```bash
 rendercv render cv_files/cv_<company>_<position>.yaml --design.theme classic
-# Output: cv_<company>_<position>_classic.pdf in CWD
+# Output: cv_<company>_<position>_classic.pdf in root dir
+```
+
+**Useful CLI options:**
+```bash
+# Watch mode: auto-re-render on file change
+rendercv render cv_files/cv_<company>_<position>.yaml --watch
+
+# Custom output directory
+rendercv render cv_files/cv_<company>_<position>.yaml --output-folder ./output
+
+# Override fields without editing YAML
+rendercv render cv_files/cv_<company>_<position>.yaml --design.theme moderncv --cv.name "Jane Doe"
+
+# Separate design file (reuse across multiple molds)
+rendercv render cv_files/cv_<company>_<position>.yaml --design cv_files/design.yaml
 ```
 
 **To render multiple themes:**
@@ -307,7 +344,7 @@ python references/scripts/render_cv.py --cv-yaml cv_files/cv_<company>_<position
 python references/scripts/render_cv.py --cv-yaml cv_files/cv_<company>_<position>.yaml --all --output-dir .
 ```
 
-Output PDFs go to **CWD** (current working directory):
+Output PDFs go to the **root dir** (the directory where the skill is invoked):
 - `cv_<company>_<position>_classic.pdf`
 - `cv_<company>_<position>_moderncv.pdf`
 - etc.
@@ -369,7 +406,7 @@ If any new information was discovered during CV crafting, add it to master.md an
 | `master.md` | `cv_files/master.md` (shared across all targets) |
 | `CHANGELOG.md` | `cv_files/CHANGELOG.md` (shared across all targets) |
 | CV mold (YAML) | `cv_files/cv_<company>_<position>.yaml` |
-| PDFs (all themes) | CWD: `cv_<company>_<position>_classic.pdf`, etc. |
+| PDFs (all themes) | Root dir: `cv_<company>_<position>_classic.pdf`, etc. |
 | Strategic package | `cv_files/strategic-package_<company>_<position>/` |
 
 **Example:** Target = Senior Backend at Stripe
@@ -392,7 +429,10 @@ If any new information was discovered during CV crafting, add it to master.md an
 → Reduce content, shorten bullets, or adjust margins in cv.yaml design section
 
 **Schema validation errors**
-→ Check YAML syntax. Dates must be `YYYY-MM` or `YYYY`. Phone numbers with `+` must be quoted.
+→ Check YAML syntax. Strings containing `:` must be quoted. Dates must be `YYYY-MM` or `YYYY`. Phone numbers must be E.164 (`+15551234567`).
 
 **Theme not rendering**
-→ Use built-in theme names: classic, moderncv, engineeringclassic, engineeringresumes, sb2nov, ember, harvard, ink, opal
+→ Use built-in theme names: `classic`, `harvard`, `engineeringresumes`, `engineeringclassic`, `sb2nov`, `moderncv`.
+
+**For complete RenderCV reference**
+→ Install the official [rendercv-skill](https://github.com/rendercv/rendercv-skill/) — covers schema, design patterns, CLI usage, and locale support.

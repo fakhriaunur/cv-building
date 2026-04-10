@@ -50,16 +50,28 @@ uv tool install "rendercv[full]"
 | `master.md` | `cv_files/master.md` (shared across all targets) |
 | `CHANGELOG.md` | `cv_files/CHANGELOG.md` (tracks all changes) |
 | CV mold (YAML) | `cv_files/cv_<company>_<position>.yaml` |
-| PDFs | CWD: `cv_<company>_<position>_classic.pdf`, etc. |
+| PDFs | Root dir: `cv_<company>_<position>_classic.pdf`, etc. |
 | Strategic materials | `cv_files/strategic-package_<company>_<position>/` |
 
 **Example:** `cv_files/cv_stripe_senior-backend.yaml` → `./cv_stripe_senior-backend_classic.pdf`
 
+## Comparison
+
+| Dimension | cv-building (this skill) | fractal-cv-builder (OG) | rendercv-skill (official) |
+|-----------|-------------------------|------------------------|---------------------------|
+| **Core focus** | Career pipeline: accumulate → quality gate → render + strategic materials | Achievement discovery + CV rendering | RenderCV mechanics: schema, design, CLI |
+| **Input model** | Zero-assumption, fractal accumulation from any source | Structured discovery interview | Direct CV YAML editing |
+| **Quality gating** | Industry-flexible (STEM strict, Business moderate, Arts flexible) | Anti-cringe protocol (STEM only) | Schema validation only |
+| **Strategic materials** | Cover letter, HR/technical/user/executive interview guides, elevator pitch, outreach | Strategic package (elevator pitch, interview opener) | None — rendering only |
+| **RenderCV engine** | Aligned to official rendercv-skill for correctness | Custom theme bundles (now outdated) | Full engine authority |
+| **Master doc** | Premix storage — neutral, infinite potential, changelog-tracked | Achievements inventory | None |
+| **Multi-mold** | Yes — suffixed `cv_<company>_<position>.yaml` for each target | Single CV at a time | Single YAML at a time |
+| **Multi-persona** | `master_<persona>.md` for stage names, anon identities | Not supported | Not applicable |
+
 ## Credits
 
-Inspired by [fractal-cv-builder](https://github.com/jonathananolan/fractal-cv-builder/) —
-the original skill that proved engineers don't lack achievements, they lack a systematic
-way to remember and articulate them.
+- **[fractal-cv-builder](https://github.com/jonathananolan/fractal-cv-builder/)** — the original skill that proved engineers don't lack achievements, they lack a systematic way to remember and articulate them. Inspired the accumulation concept.
+- **[rendercv-skill](https://github.com/rendercv/rendercv-skill/)** — the official RenderCV AI skill. Authoritative source for schema, design patterns, CLI usage, and engine mechanics. This skill's RenderCV integration is aligned to rendercv-skill for correctness.
 
 ## License
 

@@ -6,9 +6,8 @@ Usage:
     python render_cv.py --cv-yaml cv_files/cv_stripe_senior-backend.yaml --all --output-dir .
     python render_cv.py --cv-yaml cv_files/cv_plaid_staff-engineer.yaml --themes classic,moderncv
 
-Available themes (RenderCV v2.8+):
-    classic, ember, engineeringclassic, engineeringresumes, harvard,
-    ink, moderncv, opal, sb2nov
+Available themes (RenderCV v2.8+, aligned to rendercv-skill):
+    classic, harvard, engineeringresumes, engineeringclassic, sb2nov, moderncv
 
 Output naming:
     cv_<company>_<position>_<theme>.pdf
@@ -24,14 +23,11 @@ from pathlib import Path
 
 AVAILABLE_THEMES = [
     "classic",
-    "ember",
-    "engineeringclassic",
-    "engineeringresumes",
     "harvard",
-    "ink",
-    "moderncv",
-    "opal",
+    "engineeringresumes",
+    "engineeringclassic",
     "sb2nov",
+    "moderncv",
 ]
 
 
