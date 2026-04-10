@@ -64,6 +64,8 @@ Copy this directory into your agent's skills folder. Trigger with:
 
 ```bash
 uv tool install "rendercv[full]"
+# Or fallback to pip:
+# pip install "rendercv[full]"
 ```
 
 ## Output

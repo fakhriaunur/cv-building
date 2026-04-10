@@ -33,7 +33,7 @@ Think of each CV as a **mold** — a specific shape poured from the premix for a
 - "prepare interview materials" → Strategic package generation only
 
 **Prerequisites:**
-- `rendercv` Python package: `uv tool install "rendercv[full]"`
+- `rendercv` Python package: `uv tool install "rendercv[full]"` (or `pip install "rendercv[full]"`)
 - `typst` compiler (installed with rendercv[full])
 
 ---
@@ -427,7 +427,7 @@ If any new information was discovered during CV crafting, add it to master.md an
 ## Troubleshooting
 
 **`rendercv: command not found`**
-→ Run `uv tool install "rendercv[full]"`
+→ Run `uv tool install "rendercv[full]"` (or `pip install "rendercv[full]"`)
 
 **PDF spills to extra pages**
 → Reduce content, shorten bullets, or adjust margins in cv.yaml design section
