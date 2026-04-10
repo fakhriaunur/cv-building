@@ -1,0 +1,10 @@
+# Test output directories
+test-*/
+test-output/
+
+# RenderCV auto-generated output
+rendercv_output/
+
+# OS files
+.DS_Store
+Thumbs.db
