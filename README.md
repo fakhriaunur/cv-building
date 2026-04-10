@@ -1,6 +1,6 @@
 # cv-building
 
-End-to-end CV building pipeline as a Claude Code skill. Semantically accumulate career data into a master doc (premix storage), pour targeted molds (cv.yaml), render professional PDFs, and produce strategic interview materials.
+End-to-end CV building pipeline as an AI agent skill. Works with Claude Code, Cursor, Windsurf, Codex, or any agent that supports skills. Semantically accumulate career data into a master doc (premix storage), pour targeted molds (cv.yaml), render professional PDFs via RenderCV, and produce strategic interview materials.
 
 ## Philosophy: Premix Storage & Molds
 
@@ -31,11 +31,34 @@ conversation
 
 ## Usage
 
-Drop this directory into your Claude Code `.claude/skills/` folder. Trigger with:
+Copy this directory into your agent's skills folder. Trigger with:
 - "build my CV"
 - "create resume"
 - "prepare interview materials"
 - "render CV PDF"
+
+**Agent support:**
+
+| Agent | Install |
+|-------|---------|
+| **Claude Code** | Copy to `.claude/skills/` in your project |
+| **Cursor** | Add to `.cursor/skills/` or project root |
+| **Windsurf** | Place in `.windsurf/skills/` |
+| **Codex** | Reference as a skill module |
+| **Any agent with skill support** | Drop the `cv-building/` folder into your skills directory |
+
+## Quick Scenarios
+
+| Scenario | What to say | What happens |
+|----------|------------|--------------|
+| **First time, no materials** | "Help me build my CV from scratch" | Guided career discovery → master.md → CV → PDFs |
+| **Have an existing CV** | "Here's my current CV, build me a better one" | Extracts all data into master → quality-gated mold → PDF |
+| **Just add a new role** | "I started a new job at Company X as Senior Engineer in March 2024" | Appends to master, logs in changelog |
+| **Target a specific role** | "Build my CV for a Staff ML Engineer position at Stripe" | Reads master → STEM-gated mold → `cv_stripe_staff-ml-engineer.yaml` → PDF |
+| **Need interview prep** | "Prepare me for a technical interview at a fintech company" | Generates technical-interview.md + deep-dive.md from master |
+| **Need a cover letter** | "Write a cover letter for this job posting: [paste]" | Generates cover-letter.md tailored to the posting |
+| **Use a different identity** | "Create a separate master for my consulting work as 'Alex ML'" | Creates `master_consulting.md` as a separate persona |
+| **Just render** | "Render my existing CV with the moderncv theme" | Reads cv.yaml → renders PDF with selected theme |
 
 ## Prerequisites
 
