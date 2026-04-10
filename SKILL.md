@@ -1,25 +1,31 @@
 ---
 name: cv-building
 description: >
-  End-to-end CV building pipeline: normalize career biography → apply quality-gated tailoring →
-  render professional PDFs via RenderCV → generate strategic interview materials.
+  End-to-end CV building pipeline: semantically accumulate career data → normalize to master doc →
+  apply quality-gated tailoring → render professional PDFs via RenderCV → generate strategic interview materials.
+  Zero-assumption input: accepts full biographies, draft CVs, fragments, LinkedIn exports, or conversation —
+  always accumulating, never assuming completeness.
   Use for ANY CV/resume request: "build my CV", "create resume", "update my achievements",
-  "generate cover letter", "prepare for interview", or "render CV PDF".
-  Automatically detects state: starts with master normalization if no master exists,
-  or jumps to CV generation if master is already documented.
+  "add to my master", "generate cover letter", "prepare for interview", or "render CV PDF".
   Supports industry-specific tone gating (STEM strict, Arts flexible, Business moderate).
 ---
 
 # CV Building Pipeline
 
-End-to-end CV creation: from raw career data → normalized master doc → quality-gated CV YAML
-→ professional PDFs → strategic interview materials.
+End-to-end CV creation: from any input format → semantic accumulation → normalized master doc
+→ quality-gated CV YAML → professional PDFs → strategic interview materials.
+
+**Core Philosophy:**
+- **Zero-assumption input** — accepts anything: full biography, draft CV, fragments, LinkedIn paste, conversation. No format required.
+- **Semantic accumulation** — the CV is an infinite puzzle. Each interaction adds pieces. Master grows over time.
+- **Sidecar changelog** — all additions/changes/removals tracked in `cv_files/CHANGELOG.md`. No VCS assumed.
+- **Tailoring at render time** — master stays neutral. Quality gating only applies when generating cv.yaml.
 
 **Entry Points:**
-- `/cv-building` or "build my CV" → Full pipeline (normalize → quality gate → render → package)
-- "just render my CV" or "skip discovery" → Quality gate + render only (requires existing master)
+- `/cv-building` or "build my CV" → Full pipeline (accumulate → normalize → quality gate → render → package)
+- "add this to my CV" or "update my master" → Accumulation only (add to master, update changelog)
+- "just render my CV" → Quality gate + render only (requires existing master)
 - "prepare interview materials" → Strategic package generation only
-- "update my master" → Master normalization only
 
 **Prerequisites:**
 - `rendercv` Python package: `uv tool install "rendercv[full]"`
@@ -30,28 +36,39 @@ End-to-end CV creation: from raw career data → normalized master doc → quali
 ## Pipeline Overview
 
 ```
-Input → Master Normalization → Quality Gate (cv.yaml) → Package Output
-  ↓            ↓                      ↓                      ↓
-Free-form   Organized, neutral     Tailored, criteria-    PDFs + strategic
-CV/biography master doc            matched YAML           materials
+Any Input → Semantic Accumulation → Master Normalization → Quality Gate (cv.yaml) → Package
+     ↓              ↓                      ↓                      ↓                      ↓
+Free-form     Merge with existing     Organized, neutral     Tailored, criteria-    PDFs + strategic
+CV/fragments/ master doc              master doc             matched YAML           materials
+conversation
 ```
 
 ---
 
-## Step 1: Input Understanding
+## Step 1: Semantic Accumulation
 
-Detect what the user brings and determine the starting point.
+Accept any input and merge it into the growing knowledge base.
 
-### Input Types
+### Input Types (No Assumptions)
 
-| Type | Description | Action |
-|------|-------------|--------|
-| **Existing CV** | User pastes or uploads a current resume | Parse into master format |
-| **Master doc** | User already has `cv_files/master.md` | Validate and proceed |
-| **Free-form biography** | User describes career in conversation | Structure into master |
-| **Blank slate** | First-time user, no materials | Start guided discovery |
+| Input | Example | How to Handle |
+|-------|---------|---------------|
+| **Full biography** | "Here's my complete career history..." | Parse all sections into master |
+| **Existing CV** | User pastes or uploads a resume | Extract all data points |
+| **Draft tailored CV** | User has a CV for a specific role | Extract raw facts, strip tailoring |
+| **Fragments** | "I also led a team of 5 at Company X" | Add to existing role or create new |
+| **LinkedIn export** | JSON or text from LinkedIn | Parse structured data |
+| **Conversation** | User describes achievements in chat | Extract and structure in real-time |
+| **Correction** | "Actually my end date was March, not February" | Update existing, log in changelog |
 
-### Detect Target Context
+### Accumulation Rules
+
+1. **Never discard** — all user-provided data stays in master unless explicitly asked to remove
+2. **Always merge** — new input supplements existing master, doesn't replace it
+3. **Track everything** — every addition/change/removal logged in changelog
+4. **No completeness assumption** — master can be partial, sparse, or empty. Always ready for more.
+
+### Detect Target Context (When Building CV)
 
 Ask (or detect from user input):
 
@@ -65,7 +82,7 @@ Ask (or detect from user input):
 
 ## Step 2: Master Doc Normalizing
 
-Organize raw career data into `cv_files/master.md` using the template structure.
+Organize accumulated data into `cv_files/master.md` using the template structure.
 
 **Read the template:** [references/master/master.template.md](references/master/master.template.md)
 
@@ -87,9 +104,27 @@ Organize raw career data into `cv_files/master.md` using the template structure.
 7. **Awards & Recognition** — Industry awards, patents, papers
 8. **Creative Portfolio** (if applicable) — For artists/creatives
 
+### Changelog
+
+**Every modification to master.md MUST be logged.**
+
+Write to `cv_files/CHANGELOG.md`:
+
+```markdown
+# Changelog
+
+## YYYY-MM-DD HH:MM
+- **Added:** [What was added, e.g., "TechCorp Inc. role with 5 achievements"]
+- **Updated:** [What was changed, e.g., "StartupXYZ end date: Feb 2022 → Mar 2022"]
+- **Removed:** [What was removed, if any, e.g., "Removed placeholder education entry"]
+- **Source:** [Where the info came from, e.g., "user paste", "conversation", "uploaded CV"]
+```
+
+This replaces any versioning system. The changelog is the single source of truth for what changed and when.
+
 ### Output
 
-Write `cv_files/master.md` — the complete, organized biography.
+Write/update `cv_files/master.md` and `cv_files/CHANGELOG.md`.
 
 **Important:** This document stays neutral. All tailoring happens in Step 3.
 
@@ -274,10 +309,9 @@ All materials are tailored to the same target role and draw from the master doc.
 8. **deep-dive.md** — 5-minute narrative of candidate's strongest achievement.
 9. **outreach-email.md** — Cold email template for reaching target companies.
 
-### 4d: Update Master Doc
+### 4d: Update Changelog
 
-If any concrete information was discovered during CV crafting that should be added to
-`cv_files/master.md`, append it. Only remove existing information if explicitly asked.
+If any new information was discovered during CV crafting, add it to master.md and log in CHANGELOG.md.
 
 ---
 
@@ -286,6 +320,7 @@ If any concrete information was discovered during CV crafting that should be add
 | File | Location |
 |------|----------|
 | `master.md` | `cv_files/master.md` |
+| `CHANGELOG.md` | `cv_files/CHANGELOG.md` |
 | `cv.yaml` | `cv_files/cv.yaml` |
 | PDFs (all themes) | CWD (e.g., `./cv_classic.pdf`) |
 | `strategic-package/` | `cv_files/strategic-package/` |
