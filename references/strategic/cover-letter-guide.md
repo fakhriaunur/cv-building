@@ -35,3 +35,43 @@ initial screening.
 >
 > Best,
 > [Name]
+
+## Example (Business / Product)
+
+> Dear [Hiring Manager],
+>
+> I saw [Company] recently expanded into the European market — growing into
+> new regions while maintaining product quality is exactly the challenge I've
+> spent the last four years solving.
+>
+> At Acme Corp, I led the launch of our B2B platform across three new markets,
+> increasing enterprise customer retention by 23% and adding $4.2M in ARR within
+> the first year. What made it work was close collaboration with sales and customer
+> success to ensure we were building what users actually needed, not what we assumed.
+>
+> I'd love to hear about [Company]'s international rollout strategy and share
+> some lessons learned from our experience. Would you be open to a brief conversation
+> next week?
+>
+> Best,
+> [Name]
+
+## Example (Arts / Creative)
+
+> Dear [Hiring Manager],
+>
+> I've been following [Company]'s work on [specific project/campaign] for months —
+> the way you [specific detail] is exactly the kind of design thinking I admire
+> and try to practice in my own work.
+>
+> As a UX designer, my biggest recent win was redesigning a government healthcare
+> portal that reduced user drop-off by 40% and earned an Awwwards honorable mention.
+> But what I'm most proud of isn't the award — it's that the accessibility improvements
+> we made allowed elderly users and people with visual impairments to actually complete
+> tasks they'd been struggling with for years.
+>
+> I'd love the chance to bring that same user-first approach to [Company]'s team.
+> Are you open to a quick chat about your design direction?
+>
+> Best,
+> [Name]

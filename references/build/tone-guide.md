@@ -3,6 +3,15 @@
 Tone gating is applied at the **CV generation layer** (cv.yaml), NOT the master doc.
 The master stays neutral. The CV is tailored to the target audience.
 
+## Contents
+
+1. [Gating Levels by Industry](#gating-levels-by-industry) — STEM, Business, Arts
+2. [Cringe Detection](#cringe-detection-level-1---stem-only) — Banned words, cringe test
+3. [Professional Enthusiasm Framework](#professional-enthusiasm-framework) — Facts, not adjectives
+4. [Word Choice Hierarchy](#word-choice-hierarchy-level-1---stem) — Tiers 1-3
+5. [Skeptical Engineer Test](#the-skeptical-engineer-test-level-1---stem) — The sniff test
+6. [Golden Rule](#the-golden-rule) — Understatement, let numbers speak
+
 ---
 
 ## Gating Levels by Industry
