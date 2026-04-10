@@ -79,6 +79,11 @@ uv tool install "rendercv[full]"
 # pip install "rendercv[full]"
 ```
 
+**Optional:**
+```bash
+# Quick PDF page counting: qpdf --show-npages <file.pdf>
+```
+
 ## Output
 
 | File | Location |

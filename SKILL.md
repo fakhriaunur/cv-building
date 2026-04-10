@@ -351,6 +351,8 @@ Output PDFs go to the **root dir** (the directory where the skill is invoked):
 
 ### 4b: Validate Page Count
 
+Quick check: `qpdf --show-npages <pdf>` (if available). Otherwise open the PDF.
+
 Read each generated PDF to check page count.
 
 - **If pages > target:** Remove lowest-impact bullets first. Shorten verbose highlights. Remove least-relevant role if needed. Re-render.
