@@ -240,7 +240,7 @@ Each mold (cv.yaml) is suffixed by target to allow multiple simultaneous version
 
 Write the file following the exact RenderCV schema.
 
-**Schema Reference:** See [references/build/rendercv-schema.json](references/build/rendercv-schema.json)
+**Schema Reference:** See [references/build/rendercv-schema.json](references/build/rendercv-schema.json) or the human-readable [cv-yaml-schema.md](references/build/cv-yaml-schema.md) for the complete 4-section model (cv, design, locale, settings) and all 9 entry types.
 
 **Complete Examples:** See [references/molds/](references/molds/) for fully renderable sample CVs and design files from the official rendercv-skill.
 
@@ -389,9 +389,13 @@ All materials are tailored to the same target role and draw from the master doc.
 **Networking Materials:**
 
 6. **elevator-pitch.md** — 30-second spoken pitch for networking events.
+   - See [references/strategic/elevator-pitch-guide.md](references/strategic/elevator-pitch-guide.md)
 7. **interview-opener.md** — 2-minute "tell me about yourself" answer.
+   - See [references/strategic/interview-opener-guide.md](references/strategic/interview-opener-guide.md)
 8. **deep-dive.md** — 5-minute narrative of candidate's strongest achievement.
+   - See [references/strategic/deep-dive-guide.md](references/strategic/deep-dive-guide.md)
 9. **outreach-email.md** — Cold email template for reaching target companies.
+   - See [references/strategic/outreach-email-guide.md](references/strategic/outreach-email-guide.md)
 
 ### 4d: Update Changelog
 
